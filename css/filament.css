@@ -1,0 +1,236 @@
+/* Filament Admin Theme Stylesheet - AudioHaven */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --fi-primary: #f59e0b; /* Filament signature amber */
+  --fi-primary-hover: #d97706;
+  --fi-primary-50: #fffbeb;
+  --fi-primary-100: #fef3c7;
+  --fi-primary-200: #fde68a;
+  --fi-primary-500: #f59e0b;
+  --fi-primary-600: #d97706;
+  --fi-primary-700: #b45309;
+
+  --fi-bg: #f8fafc;
+  --fi-card: #ffffff;
+  --fi-border: #e2e8f0;
+  --fi-sidebar-bg: #ffffff;
+  --fi-text-main: #0f172a;
+  --fi-text-muted: #64748b;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Filament Sidebar Navigation Styles */
+.fi-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+  transition: all 0.15s ease-in-out;
+}
+
+.fi-sidebar-item:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.fi-sidebar-item.active {
+  background-color: #fef3c7;
+  color: #b45309;
+  font-weight: 600;
+}
+
+.fi-sidebar-item.active svg {
+  color: #d97706;
+}
+
+/* Filament Stat Cards (Stats Overview Widget) */
+.fi-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.fi-stat-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Filament Primary Buttons */
+.fi-btn-primary {
+  background-color: #f59e0b;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px 0 rgba(245, 158, 11, 0.3);
+}
+
+.fi-btn-primary:hover {
+  background-color: #d97706;
+  box-shadow: 0 2px 4px 0 rgba(217, 119, 6, 0.4);
+}
+
+.fi-btn-secondary {
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  transition: all 0.15s ease;
+}
+
+.fi-btn-secondary:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* Filament Tables */
+.fi-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+}
+
+.fi-table th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fi-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.fi-table tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* Filament Badges */
+.fi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.fi-badge-amber {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.fi-badge-emerald {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.fi-badge-blue {
+  background-color: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.fi-badge-purple {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #e9d5ff;
+}
+
+.fi-badge-rose {
+  background-color: #ffe4e6;
+  color: #9f1239;
+  border: 1px solid #fecdd3;
+}
+
+.fi-badge-slate {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+/* Filament Slide-over / Modal Animation */
+.fi-modal-overlay {
+  animation: fiFadeIn 0.15s ease-out forwards;
+}
+
+.fi-modal-content {
+  animation: fiSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fi-slideover-content {
+  animation: fiSlideRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fiFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fiSlideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fiSlideRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Sparkline mini chart preview */
+.fi-sparkline {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 24px;
+}
+
+.fi-sparkline-bar {
+  width: 4px;
+  background-color: #fde68a;
+  border-radius: 1px;
+}
+
+.fi-sparkline-bar.active {
+  background-color: #f59e0b;
+}

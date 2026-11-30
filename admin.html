@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AudioHaven Filament Admin Panel</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            amber: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+              900: '#78350f',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Custom Filament Theme Stylesheet -->
+  <link rel="stylesheet" href="css/filament.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f59e0b'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 selection:bg-amber-100 selection:text-amber-800">
+
+  <!-- ========================================================== -->
+  <!-- 1. FILAMENT LOGIN SCREEN (Rendered if not authenticated)   -->
+  <!-- ========================================================== -->
+  <div id="fi-auth-container" class="hidden min-h-screen w-full flex items-center justify-center p-4 bg-slate-100/60">
+    <!-- Rendered dynamically by FilamentAdmin.renderLoginScreen() -->
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- 2. FILAMENT APP LAYOUT (Sidebar + Topbar + Content)        -->
+  <!-- ========================================================== -->
+  <div id="fi-app-container" class="min-h-screen flex bg-slate-50 text-slate-900">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="fi-sidebar-backdrop" onclick="FilamentAdmin.toggleMobileSidebar()" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs lg:hidden"></div>
+
+    <!-- Filament Sidebar -->
+    <aside id="fi-sidebar" class="fixed top-0 bottom-0 left-0 z-50 w-64 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-200 ease-in-out -translate-x-full lg:translate-x-0">
+      
+      <div>
+        <!-- Filament Sidebar Brand Header -->
+        <div class="h-16 px-6 border-b border-slate-100 flex items-center justify-between">
+          <a href="admin.html" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center font-extrabold shadow-sm shadow-amber-500/30">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-sm font-extrabold tracking-tight text-slate-900">AudioHaven</span>
+              <span class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Filament Admin</span>
+            </div>
+          </a>
+          <button onclick="FilamentAdmin.toggleMobileSidebar()" class="lg:hidden text-slate-400 hover:text-slate-600">
+            ✕
+          </button>
+        </div>
+
+        <!-- Filament Navigation Groups -->
+        <nav id="fi-sidebar-nav" class="p-4 space-y-6 overflow-y-auto max-h-[calc(100vh-9rem)]">
+          <!-- Rendered by js/admin.js -->
+        </nav>
+      </div>
+
+      <!-- Filament Sidebar Footer: Admin Profile & Logout -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50/70">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div id="fi-sidebar-avatar" class="w-8 h-8 rounded-full bg-amber-100 border border-amber-300 text-amber-800 font-bold text-xs flex items-center justify-center">
+              A
+            </div>
+            <div class="flex flex-col">
+              <span id="fi-sidebar-username" class="text-xs font-bold text-slate-900">Admin</span>
+              <span id="fi-sidebar-userrole" class="text-[10px] text-slate-400 uppercase font-semibold">Administrator</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <a href="index.html" title="Open Customer Storefront" target="_blank" class="p-1.5 text-slate-400 hover:text-amber-600 rounded hover:bg-white border border-transparent hover:border-slate-200 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+            <button onclick="FilamentAdmin.handleLogout()" title="Sign Out from Filament Admin" class="p-1.5 text-slate-400 hover:text-rose-600 rounded hover:bg-white border border-transparent hover:border-slate-200 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Main Content Container -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
+      
+      <!-- Filament Top Navbar -->
+      <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+        
+        <div class="flex items-center gap-3">
+          <!-- Mobile Sidebar Toggle -->
+          <button onclick="FilamentAdmin.toggleMobileSidebar()" class="lg:hidden p-2 text-slate-500 hover:text-slate-700 rounded-lg hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-widest hidden sm:inline-block">
+            AudioHaven Filament Admin
+          </span>
+        </div>
+
+        <!-- Right Action Items -->
+        <div class="flex items-center gap-3">
+          <!-- Shortcut to Buyer Store -->
+          <a href="index.html" class="fi-btn-secondary text-xs hidden sm:inline-flex">
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span id="fi-topbar-storefront-text">Customer Storefront &rarr;</span>
+          </a>
+
+          <!-- Session Security Idle Timeout Indicator -->
+          <span id="fi-session-timeout-badge" title="Otomatis logout jika tidak ada aktivitas selama 5 menit" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 font-mono">
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="fi-session-timeout-text">Sesi: 05:00</span>
+          </span>
+
+          <!-- Live Status Pill -->
+          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="fi-topbar-sync-text">Filament Live Sync</span>
+          </span>
+
+          <!-- Logout Button -->
+          <button onclick="FilamentAdmin.handleLogout()" class="px-2.5 py-1 text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            <span id="fi-topbar-logout-text">Sign Out</span>
+          </button>
+        </div>
+
+      </header>
+
+      <!-- Main View Content Area -->
+      <main id="fi-main-content" class="p-4 sm:p-6 lg:p-8 flex-1">
+        <!-- Injected by js/admin.js -->
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- Floating Language Switcher Container (Bottom-Left) -->
+  <div id="fi-floating-lang-container" class="fixed bottom-5 left-5 z-50">
+    <!-- Rendered dynamically by FilamentAdmin.renderFloatingLangButton() -->
+  </div>
+
+  <!-- Shared Application Scripts -->
+  <script src="js/data.js?v=20261130-2"></script>
+  <script src="js/tracker.js?v=20261130-2"></script>
+  <script src="js/admin.js?v=20261130-2"></script>
+</body>
+</html>

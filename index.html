@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AudioHaven | Dedicated Audio Gear E-Commerce & Package Tracking</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'><path d='M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z'/></svg>">
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-100 selection:text-blue-700">
+
+  <!-- Top Sticky Navigation Header -->
+  <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all shadow-2xs">
+    <!-- Rendered dynamically by App.renderHeader() -->
+  </header>
+
+  <!-- Main View Container -->
+  <main id="app-root" class="flex-1">
+    <!-- Rendered dynamically by App.renderCurrentView() -->
+  </main>
+
+  <!-- Clean, Authentic E-Commerce Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-16 py-12 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Brand Info -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shadow-blue-500/20">
+              AH
+            </div>
+            <span class="text-lg font-extrabold text-slate-900">Audio<span class="text-blue-600">Haven</span></span>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Pusat e-commerce audio terlengkap dan terpercaya di Indonesia. Menyediakan In-Ear Monitor (IEM), headphone studio, DAC/Amp portabel, dan kabel upgrade orisinal dengan garansi resmi.
+          </p>
+          <div class="pt-1 text-[11px] text-slate-400 space-y-1">
+            <p>📍 Gedung AudioHaven, Kemang Raya No. 45, Jakarta Selatan</p>
+            <p>🕒 Jam Operasional: Setiap Hari (09:00 - 21:00 WIB)</p>
+          </div>
+        </div>
+
+        <!-- Kategori Produk -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Kategori Produk</h4>
+          <ul class="space-y-2 text-slate-600">
+            <li><a href="javascript:void(0)" onclick="App.setCategory('IEMs')" class="hover:text-blue-600 transition-colors">In-Ear Monitors (IEMs)</a></li>
+            <li><a href="javascript:void(0)" onclick="App.setCategory('Headphones')" class="hover:text-blue-600 transition-colors">Headphone Studio & Audiophile</a></li>
+            <li><a href="javascript:void(0)" onclick="App.setCategory('DAC & Amps')" class="hover:text-blue-600 transition-colors">USB DAC & Headphone Amplifier</a></li>
+            <li><a href="javascript:void(0)" onclick="App.setCategory('Accessories')" class="hover:text-blue-600 transition-colors">Kabel Upgrade & Aksesori</a></li>
+          </ul>
+        </div>
+
+        <!-- Layanan Pelanggan -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Layanan Pelanggan</h4>
+          <ul class="space-y-2 text-slate-600">
+            <li><a href="javascript:void(0)" onclick="App.navigate('orders')" class="hover:text-blue-600 transition-colors">Pelacakan Paket Real-time</a></li>
+            <li><a href="javascript:void(0)" class="hover:text-blue-600 transition-colors">Garansi Resmi & Klaim Retur</a></li>
+            <li><a href="javascript:void(0)" class="hover:text-blue-600 transition-colors">Panduan Memilih Earphone & Headphone</a></li>
+            <li><a href="javascript:void(0)" class="hover:text-blue-600 transition-colors">Kebijakan Privasi & Ketentuan Layanan</a></li>
+          </ul>
+        </div>
+
+        <!-- Metode Pembayaran & Pengiriman -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Pembayaran & Pengiriman</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Mendukung transfer virtual account bank lokal, pembayaran instan QRIS / e-wallet, dan ekspedisi terpercaya.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-bold text-slate-700">BCA VA</span>
+            <span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-bold text-slate-700">Mandiri</span>
+            <span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-bold text-slate-700">BNI</span>
+            <span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-bold text-slate-700">QRIS</span>
+            <span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-bold text-slate-700">GoPay</span>
+            <span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-bold text-slate-700">SiCepat</span>
+            <span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-bold text-slate-700">JNE</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-[11px] text-slate-400">
+        <div>
+          © 2026 AudioHaven Indonesia. All rights reserved. Toko perlengkapan audio resmi & terpercaya.
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1 text-emerald-600 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 100% Produk Original Bergaransi
+          </span>
+          <span>•</span>
+          <span class="text-slate-500">Kemasan Aman Bubble Wrap Tebal</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Floating Language Switcher Container (Bottom-Left) -->
+  <div id="floating-lang-container" class="fixed bottom-5 left-5 z-40">
+    <!-- Rendered dynamically by App.renderFloatingLangButton() -->
+  </div>
+
+  <!-- Application Scripts -->
+  <script src="js/data.js?v=20261130-2"></script>
+  <script src="js/tracker.js?v=20261130-2"></script>
+  <script src="js/app.js?v=20261130-2"></script>
+</body>
+</html>
