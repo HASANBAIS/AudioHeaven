@@ -623,7 +623,7 @@ const FilamentAdmin = {
       return;
     }
 
-    if (match.password && match.password !== password) {
+    if (!window.AudioHaven.verifyPassword(password || '', match.password)) {
       if (errorEl) {
         errorEl.classList.remove('hidden');
         errorEl.textContent = this.t('login_err_invalid_pass');

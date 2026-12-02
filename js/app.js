@@ -1477,7 +1477,7 @@ const App = {
     if (activeTab === 'login') {
       const match = users.find(u => u.email.toLowerCase() === email.toLowerCase());
       if (match) {
-        if (password && match.password && match.password !== password) {
+        if (!window.AudioHaven.verifyPassword(password || '', match.password)) {
           this.showToast(this.currentLang === 'id' ? 'Kata sandi tidak cocok. Default: password123' : 'Invalid password. Default is password123', 'error');
           return;
         }
@@ -1955,8 +1955,9 @@ const App = {
     const newPass = document.getElementById('prof-new-pass').value;
     const confirmPass = document.getElementById('prof-confirm-pass').value;
 
-    const actualPass = buyer.password || 'password123';
-    if (currentPass !== actualPass) {
+    const storedUser = window.AudioHaven.getUsers().find(u => u.id === buyer.id);
+    const actualPass = (storedUser && storedUser.password) ? storedUser.password : (buyer.password || window.AudioHaven.hashPassword('password123'));
+    if (!window.AudioHaven.verifyPassword(currentPass, actualPass)) {
       this.showToast(this.t('err_current_password_wrong'), 'error');
       return;
     }

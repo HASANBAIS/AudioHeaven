@@ -1,4 +1,63 @@
 // AudioHaven - Initial Data & Storage Management
+// Note: Prototype persists runtime state in browser localStorage/sessionStorage.
+// Passwords are stored using client-side SHA-256 digest hashing ('sha256:<hex>').
+function sha256HexSync(asciiOrUtf8) {
+  const utf8 = unescape(encodeURIComponent(String(asciiOrUtf8)));
+  const words = [];
+  for (let i = 0; i < utf8.length; i++) {
+    words[i >> 2] |= utf8.charCodeAt(i) << (24 - (i % 4) * 8);
+  }
+  const bitLen = utf8.length * 8;
+  words[bitLen >> 5] |= 0x80 << (24 - (bitLen % 32));
+  words[(((bitLen + 64) >> 9) << 4) + 15] = bitLen;
+
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+  const w = new Array(64);
+
+  for (let i = 0; i < words.length; i += 16) {
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      if (t < 16) {
+        w[t] = words[i + t] | 0;
+      } else {
+        const s0 = rotr(7, w[t - 15]) ^ rotr(18, w[t - 15]) ^ (w[t - 15] >>> 3);
+        const s1 = rotr(17, w[t - 2]) ^ rotr(19, w[t - 2]) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + K[t] + w[t]) | 0;
+      const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + temp1) | 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+    }
+    H = [
+      (H[0] + a) | 0, (H[1] + b) | 0, (H[2] + c) | 0, (H[3] + d) | 0,
+      (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0
+    ];
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+function hashPasswordSync(plain) {
+  if (!plain) return '';
+  if (typeof plain === 'string' && plain.startsWith('sha256:')) return plain;
+  return 'sha256:' + sha256HexSync(plain);
+}
+
 const STORAGE_KEYS = {
   PRODUCTS: 'audiohaven_products',
   CATEGORIES: 'audiohaven_categories',
@@ -23,7 +82,7 @@ const INITIAL_USERS = [
     id: 'usr-1',
     name: 'Buyer',
     email: 'buyer@mail.com',
-    password: 'password123',
+    password: hashPasswordSync('password123'),
     role: 'buyer',
     phone: '+62 812-3456-7890',
     address: 'Jl. Kemang Raya No. 45, Jakarta Selatan 12730',
@@ -34,7 +93,7 @@ const INITIAL_USERS = [
     id: 'usr-2',
     name: 'Seller',
     email: 'seller@mail.com',
-    password: 'password123',
+    password: hashPasswordSync('password123'),
     role: 'seller',
     storeName: 'AudioHaven',
     phone: '+62 813-9876-5432',
@@ -45,7 +104,7 @@ const INITIAL_USERS = [
     id: 'usr-3',
     name: 'Admin',
     email: 'admin@mail.com',
-    password: 'password123',
+    password: hashPasswordSync('password123'),
     role: 'admin',
     phone: '+62 811-0000-1111',
     status: 'active',
@@ -429,30 +488,39 @@ class AudioHavenStore {
       const currentUsers = this.getUsers();
       let shouldUpdate = false;
       const normalizedUsers = currentUsers.map(u => {
+        let updated = { ...u };
         if (u.email === 'aulia@mail.com' || (u.role === 'buyer' && u.name.includes('Aulia'))) {
           shouldUpdate = true;
-          return { ...u, name: 'Buyer', email: 'buyer@mail.com' };
+          updated = { ...updated, name: 'Buyer', email: 'buyer@mail.com' };
         }
         if (u.email === 'hasan@mail.com' || (u.role === 'seller' && (u.name.includes('Hasan') || u.storeName !== 'AudioHaven'))) {
           shouldUpdate = true;
-          return { ...u, name: 'Seller', email: 'seller@mail.com', storeName: 'AudioHaven' };
+          updated = { ...updated, name: 'Seller', email: 'seller@mail.com', storeName: 'AudioHaven' };
         }
         if (u.email === 'zul@mail.com' || (u.role === 'admin' && (u.name.includes('Zul') || u.name === 'Zul (Admin)'))) {
           shouldUpdate = true;
-          return { ...u, name: 'Admin', email: 'admin@mail.com' };
+          updated = { ...updated, name: 'Admin', email: 'admin@mail.com' };
         }
-        return u;
+        if (!updated.password || !String(updated.password).startsWith('sha256:')) {
+          shouldUpdate = true;
+          updated.password = hashPasswordSync(updated.password || 'password123');
+        }
+        return updated;
       });
 
       if (shouldUpdate) {
         this.setUsers(normalizedUsers);
         const buyer = this.getBuyerUser();
-        if (buyer && (buyer.email === 'aulia@mail.com' || buyer.name.includes('Aulia'))) {
-          this.setBuyerUser(normalizedUsers.find(u => u.role === 'buyer') || INITIAL_USERS[0]);
+        if (buyer) {
+          const syncedBuyer = normalizedUsers.find(u => u.id === buyer.id || u.role === 'buyer');
+          if (syncedBuyer) this.setBuyerUser(syncedBuyer);
         }
         const admin = this.getAdminUser();
-        if (admin && (admin.email === 'zul@mail.com' || admin.name.includes('Zul') || admin.email === 'hasan@mail.com')) {
-          this.setAdminUser(normalizedUsers.find(u => u.role === 'admin') || INITIAL_USERS[2]);
+        if (admin) {
+          const syncedAdmin = normalizedUsers.find(u => u.id === admin.id || (admin.email === 'zul@mail.com' && u.role === 'admin'));
+          if (syncedAdmin) {
+            this.setAdminUser(syncedAdmin, localStorage.getItem('audiohaven_admin_remember') === 'true');
+          }
         }
       }
     }
@@ -593,6 +661,18 @@ class AudioHavenStore {
     localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
   }
 
+  hashPassword(plain) {
+    return hashPasswordSync(plain);
+  }
+
+  verifyPassword(plainInput, storedPassword) {
+    if (!storedPassword) return false;
+    if (String(storedPassword).startsWith('sha256:')) {
+      return hashPasswordSync(plainInput) === storedPassword;
+    }
+    return plainInput === storedPassword;
+  }
+
   addUser(userData) {
     const users = this.getUsers();
     if (users.some(u => u.email.toLowerCase() === userData.email.toLowerCase())) {
@@ -602,7 +682,8 @@ class AudioHavenStore {
       id: 'usr-' + Date.now(),
       status: 'active',
       joinedDate: new Date().toISOString().split('T')[0],
-      ...userData
+      ...userData,
+      password: hashPasswordSync(userData.password || 'password123')
     };
     users.push(newUser);
     this.setUsers(users);
@@ -613,7 +694,11 @@ class AudioHavenStore {
     const users = this.getUsers();
     const idx = users.findIndex(u => u.id === id);
     if (idx === -1) throw new Error('User not found');
-    users[idx] = { ...users[idx], ...updates };
+    const safeUpdates = { ...updates };
+    if (safeUpdates.password) {
+      safeUpdates.password = hashPasswordSync(safeUpdates.password);
+    }
+    users[idx] = { ...users[idx], ...safeUpdates };
     this.setUsers(users);
 
     // Sync active sessions if current user is updated
